@@ -1,15 +1,23 @@
 # Start here (no API, no code)
 
-You only need an AI chat assistant and any image/video generator.
+Use an AI chat assistant to prepare prompts. Choose the path that matches what you already have.
 
-1. Open [`01-graphic-dna/skill/SKILL.md`](01-graphic-dna/skill/SKILL.md), copy all of it into your AI chat.
-2. Attach a reference video or image (or paste your lyrics) and write: "follow this".
-3. You get a graphic DNA: palette, light, texture, motion + one locked character description.
-4. Open [`02-motion-poster/skill/SKILL.md`](02-motion-poster/skill/SKILL.md), paste it into the same chat and write: "now make 20 poster prompts and 20 video prompts".
-5. Paste the poster prompts into your image generator, then each poster + its video prompt into your video generator.
+## I have a video or image whose visual language I like
 
-**Rule:** repeat the character description word for word in every prompt.
+1. Paste the [Graphic DNA skill](01-graphic-dna/skill/SKILL.md) into a new chat. Attach the reference and, if available, the character image you want to keep. If the assistant cannot inspect video, attach representative frames.
+2. Describe a new scene in one sentence. Ask for a short style brief and one new poster prompt plus one matching image-to-video prompt. No example prompt pack is needed.
+3. Check that the result names visible features from your reference, keeps your character distinct from the source, and stages a new scene. Save the style brief for reuse.
 
-See a finished example: [`examples/echoes-led-head/`](examples/echoes-led-head/)
+Try this request with your own reference: “Use this reference for light, colour and texture. Keep my character. Set a new shot at a closed train station and write one poster and one motion prompt.”
 
-Automation (API, ffmpeg) is optional: see [README → Requirements](README.md#requirements-optional-automation-only).
+## I want to plan a clip for my song
+
+1. Paste the [Song-to-Clip template](02-motion-poster/prompts/song_to_clip_prompt.md) into a chat. Start with the mood, a section description or a short creative brief. Lyrics and timing are optional.
+2. If you have a Graphic DNA brief, paste it as the visual direction. It guides the look. The song brief guides the events and pacing. You can also describe the look yourself.
+3. Ask for the number of scenes you need. Review the scene ideas and matched prompt pairs before producing media.
+
+## I already have prompts or a starting frame
+
+Use your preferred image/video generator manually. Generate the poster first, then give the poster and its matching motion prompt to the video generator. For local rendering or official Google Gemini/Vertex API tools, see [Motion Poster Production](02-motion-poster/README.md).
+
+The [Signal demo](examples/signal-demo/) shows a reference-led result. [Echoes](examples/echoes-led-head/) shows an existing poster-to-video pair. The fixed 20+20 examples are for trying the [packaging tools](02-motion-poster/docs/production_reliability.md).

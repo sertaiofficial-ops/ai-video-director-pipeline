@@ -23,13 +23,14 @@ Use this skill to combine a Banana Pro image and an Omni/Veo video in one repeat
 
 ## Quick use
 
+Run these examples from `02-motion-poster/`. The prompt files are from the bundled example set. Replace them with your own prompt files when working on a project.
+
 Safe dry-run for Gemini Omni:
 
 ```bash
 python3 src/google_flow_banana_api.py \
-  --visual-prompt-file prompts/visual/M01.txt \
-  --video-prompt-file prompts/video/M01.txt \
-  --reference-image ./character_anchor.png \
+  --visual-prompt-file prompts/split/visual/M01.txt \
+  --video-prompt-file prompts/split/video/M01.txt \
   --video-provider omni \
   --output-dir ./google_flow_banana_dry_run \
   --dry-run
@@ -40,8 +41,8 @@ Veo dry-run with a ready frame:
 ```bash
 python3 src/google_flow_banana_api.py \
   --skip-image \
-  --reference-image ./starting_frame.png \
-  --video-prompt-file prompts/video/M01.txt \
+  --reference-image keyframes/first_keyframe.png \
+  --video-prompt-file prompts/split/video/M01.txt \
   --video-provider veo \
   --video-model veo-3.1-fast-generate-001 \
   --project "$GOOGLE_CLOUD_PROJECT" \
@@ -54,10 +55,10 @@ For a real Gemini call, provide the credential in the environment and then add `
 
 ## Resource routing
 
-- **API model, endpoint, credentials and limits:** read `references/google-api-integration.md` and `references/google-api-research.md`.
+- **API model, endpoint, credentials and limits:** read [API integration guide](../docs/google_api_integration_guide.md) and `references/google-api-research.md`.
 - **API responses, polling and error behavior:** inspect the adapter classes in `src/google_flow_banana_api.py`; isolate model changes in the relevant adapter first.
 - **Prompt and reference matching:** read `references/prompt-set-workflow.md`.
-- **12-section presentation script:** read `references/presentation-script-outline.md`; build the script as Cover + Slide 1… and give sources as numbered Markdown links.
+- **Presentation:** use the outline in the section below.
 
 ## Presentation script rule
 

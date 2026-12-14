@@ -1,6 +1,8 @@
-# Part 2 · Motion Poster Production
+# Motion Poster Production
 
-Second step: with the DNA locked, generate 20 sequenced poster prompts and 20 matching motion prompts, render the posters, then animate them (Veo 3.1 Fast / Gemini Omni) or build an ffmpeg motion poster from first and final keyframes.
+Start with the [Song-to-Clip template](prompts/song_to_clip_prompt.md) to write new prompts, or bring your own. Use matched posters and motion prompts in a generator manually. The [Google API skill](skill/SKILL.md) runs official Gemini or Vertex calls for prepared inputs. The FFmpeg tool creates a local motion poster from available frames and audio.
+
+The bundled 20+20 prompts are examples. The pack runner validates the fixed M/F/O/E example set. A song plan uses its own S-series scene IDs and can be used manually.
 
 <p align="center">
   <img src="keyframes/first_keyframe.png" width="260" alt="First keyframe">
@@ -25,7 +27,7 @@ python3 src/run_motion_poster.py --source-audio assets/your_track.wav \
   --first-keyframe keyframes/first_keyframe.png --final-keyframe keyframes/final_keyframe.png \
   --mode fallback --output-dir output/motion_poster --dry-run
 ```
-Every tool is dry-run first; real (paid) calls only with `--execute`. Keys go in `.env` (see `../.env.example`), never in the repo.
+Run the examples from this directory. The Google API tool makes live calls only with `--execute`. Supply credentials through environment variables or ADC as appropriate.
 
 ## Production reliability
 

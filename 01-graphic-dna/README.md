@@ -1,6 +1,6 @@
-# Part 1 · Graphic DNA
+# Graphic DNA
 
-First step of the pipeline: read a source (video, reel, reference images) and turn it into a reusable **graphic DNA** — palette, light, lens, texture, motion and one locked character identity — that every later prompt repeats word for word.
+Analyze a visual reference and adapt its palette, light, framing, texture and motion to a new scene or an existing character. Start with the [Graphic DNA skill](skill/SKILL.md).
 
 <p align="center">
   <img src="references/character_premium.png" width="240" alt="Character key art">
@@ -15,4 +15,4 @@ First step of the pipeline: read a source (video, reel, reference images) and tu
 | [`docs/character_consistency_research.md`](docs/character_consistency_research.md) | How to keep one face across 20 shots |
 | [`references/`](references/) | Character key art and identity sheets used as the lock |
 
-**Output of this part:** one identity anchor + one negative block → input for [Part 2 · Motion Poster](../02-motion-poster/).
+Reuse the resulting style brief in the [Song-to-Clip template](../02-motion-poster/prompts/song_to_clip_prompt.md), or use it independently. See the [Signal demo](../examples/signal-demo/) for an existing adaptation.
