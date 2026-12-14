@@ -1,61 +1,27 @@
 # Architecture
 
-**Scope:** the `01-graphic-dna` and `02-motion-poster` modules.
-**Goal:** a reliable production line from graphic DNA analysis, through character-consistent poster and video prompts, to a verifiable motion-poster delivery package.
+## 1. Inputs and handoffs
 
-## 1. Purpose
-
-The pipeline turns a song, a reference video or a reference image into a cinematic visual production in the SERTAI universe. It has two layers:
-
-1. **Graphic DNA analysis:** extracts the colour, light, lens, texture, atmosphere, typography and motion of the source.
-2. **Motion-poster production:** combines that visual language with character continuity to produce poster prompts, image-to-video prompts and, when needed, an FFmpeg motion poster.
-
-The aim is not only to write prompts but to make every creative decision reusable, filed, verifiable and reproducible with one command.
-
-The no-API manual route stays the default: the skill files can be pasted into any chat assistant, and every script runs as a dry-run unless `--execute` is given.
+- **Graphic DNA** takes a visual reference and returns a reusable style brief, plus an optional character anchor and fresh prompt pair.
+- **Song-to-Clip planning** takes a song brief and optional lyrics or timing. It can use Graphic DNA as visual direction and creates a project-specific scene plan.
+- **Production** takes prepared prompts or frames. Use a generator manually, use official Google developer APIs, or render a local motion poster with FFmpeg.
 
 ## 2. Layers
 
 ```text
-Source song / reference video / image
-                  │
-                  ▼
-┌─────────────────────────────────────┐
-│ 01 · GRAPHIC DNA                    │
-│ palette · light · lens · texture    │
-│ motion · typography · mood          │
-│ character identity anchors          │
-└─────────────────────────────────────┘
-                  │
-                  ▼
-┌─────────────────────────────────────┐
-│ 02 · MOTION POSTER                  │
-│ 20 visual prompts                   │
-│ 20 video prompts                    │
-│ prompt matrix                       │
-│ character consistency               │
-│ audio / cue relationship            │
-└─────────────────────────────────────┘
-                  │
-       ┌──────────┴──────────┐
-       ▼                     ▼
-┌───────────────┐   ┌──────────────────┐
-│ Optional API  │   │ FFmpeg fallback  │
-│ image API     │   │ first keyframe   │
-│ video API     │   │ final keyframe   │
-│               │   │ source audio     │
-└───────────────┘   └──────────────────┘
-       │                     │
-       └──────────┬──────────┘
-                  ▼
-┌─────────────────────────────────────┐
-│ QC + DELIVERY                       │
-│ prompt validation                   │
-│ asset manifest + ffprobe checks     │
-│ run config · delivery manifest      │
-│ ZIP package                         │
-└─────────────────────────────────────┘
+Visual reference -> Graphic DNA -> reusable style brief
+                                            |
+                                            v (optional)
+Song brief -> Song-to-Clip planning -> matched scene prompts
+                                            |
+                                            v
+                       Manual generation or official Google APIs
+
+Existing frames + audio -> FFmpeg motion poster
+Fixed M/F/O/E examples -> prompt validation and packaging
 ```
+
+The Song-to-Clip template creates S-series IDs for the requested number of scenes. The example pack runner expects the fixed 20 M/F/O/E pairs. Lyric Video lives in a separate repository.
 
 ## 3. Modules
 
@@ -69,7 +35,7 @@ The skill and reference layer for graphic DNA analysis. It makes no model calls;
 
 ### `02-motion-poster/`
 
-Turns the graphic DNA output into a production package.
+Holds the song planning template, example-pack tooling and optional production tools.
 
 - `prompts/`: 20 visual and 20 video prompts, prompt chains, matrix and guidelines.
 - `src/run_banana_flow_prompt_pack.py`: prompt validation, asset QC and packaging runner (`.sh` wrapper alongside).

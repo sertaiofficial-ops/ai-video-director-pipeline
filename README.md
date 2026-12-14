@@ -1,14 +1,16 @@
-# 🎬 Song-to-Clip: 20-Scene Cinematic Music Video Engine
+# SERTAI AI Video Director Pipeline
 
-> Transform lyrics in any language into a complete 20-scene music video pipeline with locked character continuity.
+Plan new music video scenes, adapt a visual reference to your own characters, and turn prepared prompts into clips with a tool of your choice.
 
 ## Easiest way to use it (no API, no code)
 
-You don't need an API key, paid video model access or any coding.
-Open [`01-graphic-dna/skill/SKILL.md`](01-graphic-dna/skill/SKILL.md) (and [`02-motion-poster/skill/SKILL.md`](02-motion-poster/skill/SKILL.md) for the poster-to-clip step), copy the text and paste it into any AI chat assistant you already use.
-Attach a reference video or image and say "follow this".
-The assistant extracts the graphic DNA and writes the image and video prompts; paste those into whatever image or video generator you use.
-The API and ffmpeg steps further down are optional, for people who want automation.
+| I want to… | Start here | What I get |
+| --- | --- | --- |
+| Adapt the look of a Reel, video, or image | [Graphic DNA](01-graphic-dna/) | A reusable visual brief and, on request, new poster and motion prompts for my character |
+| Plan a clip for my song | [Song-to-Clip template](02-motion-poster/prompts/song_to_clip_prompt.md) | A scene plan and matched prompt pairs based on my brief, with optional lyrics or timing |
+| Make a clip from prepared prompts or frames | [Motion Poster Production](02-motion-poster/) | Manual production steps, optional official Google APIs, or a local FFmpeg motion poster |
+
+[Follow the quick start](START_HERE.md) for a fresh prompt test. When combining the paths, the reference guides the look and the song brief guides scene ideas and pacing. [Lyric Video Engine](https://github.com/sertaiofficial-ops/lyric-video-engine) is a separate tool for displaying timed lyrics.
 
 [![Studio: SERTAI LAB](https://img.shields.io/badge/Studio-SERTAI%20LAB-black)](https://sertaiofficial.com)
 [![Website: sertaiofficial.com](https://img.shields.io/badge/Website-sertaiofficial.com-blue)](https://sertaiofficial.com)
@@ -22,8 +24,6 @@ The API and ffmpeg steps further down are optional, for people who want automati
 
 <p align="center"><em>Echoes, Destiny Poison (After Hours) EP: poster and clip (<a href="examples/echoes-led-head/clip.mp4">full MP4</a>).</em></p>
 
-**Every sound a deliberate decision. Every frame too.** Drop in a song. The pipeline reads its graphic DNA (palette, light, texture, motion), locks one character, and turns it into 20 posters and 20 cinematic clips that stay in the same world from first frame to last. Built by SERTAI LAB for independent artists who direct their own visuals.
-
 ## Concrete pipeline demo: Destiny Poison, Echoes
 
 | | |
@@ -32,28 +32,6 @@ The API and ffmpeg steps further down are optional, for people who want automati
 | **Output 1** | High-res poster prompt (Midjourney / Banana Pro): [`poster_prompt.txt`](examples/echoes-led-head/poster_prompt.txt) |
 | **Output 2** | First-frame image-to-video motion prompt (Runway Gen-3 / Kling / Luma / Veo): [`video_prompt.txt`](examples/echoes-led-head/video_prompt.txt) |
 | **Result** | [`poster.png`](examples/echoes-led-head/poster.png) + [`clip.mp4`](examples/echoes-led-head/clip.mp4) |
-
-## In 3 steps
-
-1. **Input** song lyrics (any language) and the vibe.
-2. **Lock** the character DNA and extract 20 sequenced poster prompts.
-3. **Animate** the 20 posters into cinematic video clips with the motion prompts.
-
-## The flow: first DNA, then production
-
-```
- song + references ──► [ 01 · GRAPHIC DNA ] ──► identity anchor + negative block
-                                                     │
-                                                     ▼
-                       [ 02 · MOTION POSTER ] ──► 20 posters ──► 20 clips / motion poster
-```
-
-| | Part | What happens | Start here |
-|---|---|---|---|
-| <img src="01-graphic-dna/references/character_premium.png" width="120"> | **01 · Graphic DNA** | Break the source down into palette, light, lens, texture and motion; lock one character identity used word for word in every prompt. | [`01-graphic-dna/`](01-graphic-dna/) |
-| <img src="02-motion-poster/keyframes/final_keyframe.png" width="120"> | **02 · Motion Poster** | Song-to-clip prompt → 20 visual + 20 video prompts → Banana Pro posters → Veo 3.1 Fast / Gemini Omni clips, or an ffmpeg motion poster when there is no video budget. | [`02-motion-poster/`](02-motion-poster/) |
-
-> **Optional automation.** Everything above also works by hand with the prompts (see the no-API quick start at the top). Google Flow (Flow Lab) has no public API. The automation reaches the same models through the official **Gemini API** (Banana Pro image model, Gemini Omni video) and **Vertex AI** (Veo 3.1 Fast). Inside the Flow web app you can still use the prompts manually.
 
 ## Example / Demo: Destiny Poison, Echoes
 
